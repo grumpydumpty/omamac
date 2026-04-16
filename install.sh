@@ -29,7 +29,7 @@ install() {
     brew install git
   fi
 
-  # Clone
+  # Clone omamac repo
   REPO="https://github.com/omacom-io/omamac.git"
   INSTALLER_DIR="$(mktemp -d)"
   trap 'rm -rf "$INSTALLER_DIR"' EXIT
@@ -54,16 +54,13 @@ install() {
 
   # Install secondary apps
   section "Installing apps..."
-  casks=(rectangle-pro hammerspoon font-jetbrains-mono-nerd-font docker-desktop google-chrome claude-code raycast)
+  casks=(rectangle font-caskaydia-mono-nerd-font font-jetbrains-mono-nerd-font docker-desktop google-chrome)
   for cask in $casks; do brew install --cask "$cask" || true; done
 
   # Install optional apps
   section "Installing optional apps..."
   selected_apps=$(gum choose --no-limit --height=11 \
-    --selected="1password" --selected="dropbox" --selected="spotify" \
-    --selected="signal" --selected="whatsapp" --selected="obsidian" \
-    --selected="zoom" --selected="localsend" --selected="tailscale" \
-    "1password" "dropbox" "spotify" "signal" "whatsapp" "obsidian" "zoom" "localsend" "lm-studio" "tailscale")
+    "bitwarden-cli" "dropbox" "spotify" "signal" "whatsapp" "obsidian" "zoom" "localsend" "lm-studio" "tailscale")
   while IFS= read -r app; do
     [[ -n "$app" ]] && brew install --cask "$app" || true
   done <<< "$selected_apps"
@@ -71,11 +68,57 @@ install() {
   # Install dev environments
   section "Installing dev environments..."
   selected_langs=$(gum choose --no-limit --height=15 \
-    --selected="node" --selected="ruby" \
-    "node" "ruby" "python" "go" "rust" "java" "php" "elixir" "erlang" "scala" "kotlin" "deno" "bun")
+    "dotnet-sdk" "node" "ruby" "python" "go" "rust" "java" "php" "elixir" "erlang" "scala" "kotlin" "deno" "bun")
   while IFS= read -r lang; do
     [[ -n "$lang" ]] && mise use -g "$lang" || true
   done <<< "$selected_langs"
+
+  # install vscode extensions
+  section "Installing VS Code externsions..."
+  selected_extensions=$(gum choose --no-limit --height=15 \
+        "arcticicestudio.nord-visual-studio-code" \
+        "darkriszty.markdown-table-prettify" \
+        "github.codespaces" \
+        "mermaidchart.vscode-mermaid-chart" \
+        "ms-azuretools.vscode-containers" \
+        "ms-kubernetes-tools.vscode-kubernetes-tools" \
+        "ms-vscode-remote.remote-containers" \
+        "ms-vscode.cmake-tools" \
+        "ms-vscode.cpp-devtools" \
+        "ms-vscode.cpptools" \
+        "ms-vscode.cpptools-extension-pack" \
+        "ms-vscode.cpptools-themes" \
+        "ms-vscode.powershell" \
+        "redhat.vscode-yaml" \
+        "vstirbu.vscode-mermaid-preview" \
+    )
+  while IFS= read -r extension; do
+    [[ -n "$extension" ]] && code --install-extension "$extension" || true
+  done <<< "$selected_extensions"
+
+ # install jetbrains plugin1s
+  section "Installing JetBrains plugins..."
+  selected_plugins=$(gum choose --no-limit --height=15 \
+        "com.arcticicestudio.nord.jetbrains" \
+    )
+  while IFS= read -r extension; do
+    # IntelliJ
+    # [[ -n "$plugin" ]] && idea64.exe installPlugins "$plugin" || true
+    [[ -n "$plugin" ]] && idea installPlugins "$plugin" || true
+    # [[ -n "$plugin" ]] && idea.sh installPlugins "$plugin" || true
+    # Rider
+    # [[ -n "$plugin" ]] && rider64.exe installPlugins $plugin || true
+    [[ -n "$plugin" ]] && rider installPlugins $plugin || true
+    # [[ -n "$plugin" ]] && rider.sh installPlugins $plugin || true
+    # PyCharm
+    # [[ -n "$plugin" ]] && pycharm64.exe installPlugins $plugin || true
+    [[ -n "$plugin" ]] && pycharm installPlugins $plugin || true
+    # [[ -n "$plugin" ]] && pycharm.sh installPlugins $plugin || true
+    # DataGrip
+    # [[ -n "$plugin" ]] && datagrip64.exe installPlugins $plugin || true
+    [[ -n "$plugin" ]] && datagrip installPlugins $plugin || true
+    # [[ -n "$plugin" ]] && datagrip.sh installPlugins $plugin || true
+  done <<< "$selected_plugins"
 
   # Omamac configs
   section "Configuring Mac..."
@@ -86,14 +129,14 @@ install() {
   done
 
   # Create hush file to suppress "Last login" message
-  touch "$HOME/.hushlogin"
-  echo "✓ Hush login"
+#   touch "$HOME/.hushlogin"
+#   echo "✓ Hush login"
 
   . "$INSTALLER_DIR/install/mac.sh"
   echo "✓ Settings"
 
   # Correct hammerspoon config location
-  defaults write org.hammerspoon.Hammerspoon MJConfigFile "$HOME/.config/hammerspoon/init.lua"
+#   defaults write org.hammerspoon.Hammerspoon MJConfigFile "$HOME/.config/hammerspoon/init.lua"
 
   # Done!
   section "Finished!"
@@ -105,10 +148,10 @@ install() {
   echo "6. Remember to authenticate with: gh auth login"
   echo "7. Then logout and back in for everything to take effect (Cmd + Shift + Q)"
 
-  open -a "Hammerspoon"
-  open -a "Rectangle Pro"
-  open -a "Raycast"
-  open -a "Tailscale"
+#   open -a "Hammerspoon"
+#   open -a "Rectangle Pro"
+#   open -a "Raycast"
+#   open -a "Tailscale"
 }
 
 # Must use a function to prevent brew installs from stealing stdin
