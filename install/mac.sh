@@ -8,10 +8,10 @@ defaults write com.apple.dock autohide -bool true
 defaults write com.apple.dock mru-spaces -bool false
 
 # Normal (non-natural) scroll direction
-#defaults write NSGlobalDomain com.apple.swipescrolldirection -bool false
+# defaults write NSGlobalDomain com.apple.swipescrolldirection -bool false
 
 # Disable click desktop to reveal it
-#defaults write com.apple.WindowManager EnableStandardClickToShowDesktop -bool false
+defaults write com.apple.WindowManager EnableStandardClickToShowDesktop -bool false
 
 # 24-hour clock
 defaults write NSGlobalDomain AppleICUForce24HourTime -bool true
